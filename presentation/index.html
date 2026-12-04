@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>د. شرين ماجد صابر</title>
+<meta name="description" content="مذيعة وأعمل في إعداد وتقديم البرامج، شبكة البرنامج العام، الإذاعة المصرية منذ ٢٠٠٨">
+<style>
+:root{--ink:#251f21;--ink2:#585254;--teal:#73a89a;--tealD:#2f6d5e;--sand:#f4efec;--white:#fff;--red:#ed313e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.8;font-size:18px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--white);padding:10px 14px;border-radius:6px;z-index:50}
+.skip:focus{top:8px}
+a{color:var(--tealD)}
+:focus-visible{outline:3px solid var(--tealD);outline-offset:2px}
+/* dial */
+.dial{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding:8px 16px 10px}
+.dial-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.onair{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em}
+.onair i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lang{background:transparent;border:1.5px solid var(--teal);color:#fff;border-radius:999px;padding:4px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.ruler{position:relative;height:34px;margin-top:2px;border-block-end:1px solid #ffffff33}
+.ruler .t{position:absolute;bottom:0;width:1px;height:8px;background:#ffffff55}
+.ruler .m{position:absolute;bottom:0;height:20px;width:1px;background:#fff}
+.ruler .m span{position:absolute;bottom:20px;inset-inline-start:0;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+[dir=rtl] .ruler .m span{transform:translateX(50%)}
+.needle{position:absolute;bottom:-1px;width:3px;height:34px;background:var(--red);transition:inset-inline-start .15s linear;border-radius:2px}
+/* hero */
+header.hero{background:var(--ink);color:#fff;padding:48px 20px 56px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(38px,11vw,72px);line-height:1.15;position:relative;z-index:1}
+.hero p{font-size:20px;color:#e6e0dd;margin-top:14px;position:relative;z-index:1}
+.hero .sub{font-size:16px;color:var(--teal)}
+.wave{display:flex;align-items:center;gap:3px;height:90px;margin:28px 0 22px;direction:ltr}
+.wave b{flex:1;min-width:2px;background:var(--teal);border-radius:2px;height:12%;animation:w 1.8s ease-in-out infinite}
+@keyframes w{0%,100%{height:10%}50%{height:var(--h)}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--ink);border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:48px}
+.btn.alt{background:transparent;border:1.5px solid var(--tealD);color:var(--tealD)}
+/* stations */
+main{max-width:760px;margin:0 auto;padding:0 18px}
+section.st{padding:56px 0 8px;scroll-margin-top:96px}
+.year{font-size:64px;font-weight:800;color:var(--teal);line-height:1;opacity:.9}
+.st h2{font-size:28px;margin:6px 0 12px}
+.card{background:var(--white);border-radius:16px;padding:18px 20px;margin:12px 0;border-inline-start:6px solid var(--teal)}
+.card h3{font-size:19px}
+.card p{color:var(--ink2);font-size:17px}
+.note{font-size:15px;color:var(--ink2)}
+.reel{background:var(--ink);color:#fff;border-radius:20px;padding:22px;margin-top:14px}
+.reel p{color:#e6e0dd}
+.reel iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:14px}
+.links{list-style:none;padding:0}
+.links li{margin:10px 0}
+.links a{display:block;background:var(--white);padding:14px 18px;border-radius:12px;text-decoration:none;font-weight:600;direction:ltr;text-align:start;min-height:48px}
+[dir=rtl] .links a{text-align:right}
+.links small{display:block;color:var(--ink2);font-weight:400;direction:inherit}
+footer{padding:48px 20px 64px;text-align:center;color:var(--ink2);font-size:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#content" id="skip">انتقل إلى المحتوى</a>
+<div class="dial" role="presentation">
+ <div class="dial-row">
+  <div class="onair" aria-hidden="true"><i></i><span id="onair">على الهواء</span></div>
+  <button class="lang" id="lang" type="button">English</button>
+ </div>
+ <div class="ruler" id="ruler" aria-hidden="true"><div class="needle" id="needle"></div></div>
+</div>
+<header class="hero">
+ <h1 id="name"></h1>
+ <p id="role"></p>
+ <p class="sub" id="net"></p>
+ <div class="wave" id="wave" aria-hidden="true"></div>
+ <a class="btn" id="tune" href="#content"></a>
+</header>
+<main id="content" tabindex="-1"></main>
+<footer id="foot"></footer>
+<script>
+var D={
+ar:{dir:"rtl",lang:"ar",btn:"English",skip:"انتقل إلى المحتوى",onair:"على الهواء",
+ title:"د. شرين ماجد صابر",name:"الدكتورة شرين ماجد صابر",role:"مذيعة وأعمل في إعداد وتقديم البرامج",
+ net:"شبكة البرنامج العام، الإذاعة المصرية، منذ ٢٠٠٨",tune:"اضبط الموجة",
+ digits:true,
+ stations:[
+ {y:"2007",h:"البداية",cards:[
+  ["الصحافة","بدأت في الصحافة."],
+  ["متابعة البرامج","الإدارة العامة لمتابعة برامج الإذاعة بالإذاعة والتليفزيون."]]},
+ {y:"2008",h:"على الهواء",cards:[
+  ["شبكة البرنامج العام","مذيعة وأعمل في إعداد وتقديم البرامج في الإذاعة المصرية منذ ٢٠٠٨."],
+  ["كلام كبير","برنامج إذاعي مدته ٥ دقائق، مبني على حوارات مع الأطفال."],
+  ["حقق حلمك","يكتشف المواهب الفنية عند الأطفال: كتابة وإلقاء الشعر، والتمثيل، والغناء، والعزف."],
+  ["دقيقة من كتاب","برنامج أُعدّه وأقدّمه، ويُقتطع منه مقاطع قصيرة للنشر على الإنترنت."],
+  ["من أعمالها السابقة","فقرة «أطفال النهاردة» على الهواء، و«ويندوز نونو» (٧٠ حلقة على يوتيوب)، و«سؤال ولغز ولعبة»، ورئاسة تحرير «أخبار بالمكسرات»."],
+  ["التدريب","تدريب على إعداد وتقديم البرامج للأطفال، والإلقاء الإذاعي."]]},
+ {y:"2019",h:"أصوات كثيرة",cards:[
+  ["أصوات متعددة","تسجيل قصص بأصوات شخصيات مختلفة، كلها بأدائها، وإذاعتها على الراديو."],
+  ["التترات","أدّت تتر المسلسلين الإذاعيين «الوهم» و«كتر خيرك»، وأنتجت مع أختها المسلسل في استوديو خاص عام ٢٠١٩."],
+  ["استوديو منزلي","غرفة معزولة صوتيًا ومايك كوندنسر، وبرنامج مونتاج صوتي."]]},
+ {y:"2023",h:"الدراسة والبحث",cards:[
+  ["دكتوراه في الإعلام","كلية الإعلام، جامعة القاهرة، ٢٠٢٣."],
+  ["الصحافة بالبيانات","برنامج ICFJ × Meta ENGAGE، ٢٠٢٣."],
+  ["ندوة المشهد الإعلامي","تحدثت عن برامج الأطفال وغزة في ندوة «المشهد الإعلامي للحرب على غزة»، ديسمبر ٢٠٢٣."]]},
+ {y:"2024",h:"على المنصة",cards:[
+  ["مؤتمر مستقبل الإعلام الذكي","تحدثت عن التكنولوجيا المساعدة في المؤتمر الدولي الأول بجامعة AIU، ديسمبر ٢٠٢٤."]]},
+ {y:"2026",h:"اليوم",cards:[
+  ["تكريم","قدّمت حفل اليوم العالمي للأشخاص ذوي الإعاقة وتم تكريمها في الحفل، ٣ ديسمبر ٢٠٢٦."],
+  ["ماجستير إدارة الأعمال","من Royal Business College، أنهته في أكتوبر ٢٠٢٦."]]}],
+ reel:{y:"اسمعي",h:"ريل العينات الصوتية",p:"نماذج من التعليق الصوتي والدوبلاج. اضغط للتشغيل، والصوت لا يُحمَّل قبل الضغط.",play:"شغّل الريل",link:"افتح الريل على يوتيوب"},
+ links:{h:"تابعها",items:[["يوتيوب","https://www.youtube.com/@sherinsaber249","youtube.com/@sherinsaber249"],["لينكدإن","https://eg.linkedin.com/in/sherin-saber-radio-host","linkedin.com/in/sherin-saber-radio-host"],["الموقع","https://sherinmaged.github.io","sherinmaged.github.io"]]},
+ foot:"د. شرين ماجد صابر"},
+en:{dir:"ltr",lang:"en",btn:"العربية",skip:"Skip to content",onair:"ON AIR",
+ title:"Dr. Sherin Maged Saber",name:"Dr. Sherin Maged Saber",role:"Radio broadcaster, working in preparing and presenting programs",
+ net:"General Program network, Egyptian Radio, since 2008",tune:"Tune in",
+ digits:false,
+ stations:[
+ {y:"2007",h:"The start",cards:[
+  ["Journalism","Started in journalism."],
+  ["Program monitoring","The General Administration for Monitoring Radio Programs at the ERTU."]]},
+ {y:"2008",h:"On air",cards:[
+  ["General Program network","Broadcaster working in preparing and presenting programs at Egyptian Radio since 2008."],
+  ["Kalam Kbir","A 5-minute radio program built on interviews with children."],
+  ["Haqqaq Hulmak","Discovers children's performing talents: writing and reciting poetry, acting, singing and playing instruments."],
+  ["Daqiqa min Kitab","Her own program, which she prepares and presents. Short clips are cut from it for online sharing."],
+  ["Earlier work","On-air open period Atfal El-Naharda, Windows Nono (70 episodes on YouTube), Sual wa Loghz wa Loba, editor-in-chief of Ramadan program Akhbar bel-Mekassarat."],
+  ["Training","Trains in preparing and presenting children's programs, and in radio delivery."]]},
+ {y:"2019",h:"Many voices",cards:[
+  ["Multiple character voices","Records stories with several character voices, all performed by herself, and broadcasts them on radio."],
+  ["Title songs","Performed the title songs of the radio serials Al-Wahm and Kattar Kheirak. She and her sister produced the serial in a private studio, 2019."],
+  ["Home studio","Sound-isolated room, condenser microphone and audio-editing software."]]},
+ {y:"2023",h:"Study and research",cards:[
+  ["PhD in media","Faculty of Mass Communication, Cairo University, 2023."],
+  ["Data journalism","ICFJ x Meta ENGAGE program, 2023."],
+  ["Media seminar on Gaza","Spoke on children's programs and Gaza at the seminar «Media Scene of the War on Gaza», December 2023."]]},
+ {y:"2024",h:"On stage",cards:[
+  ["Future of Smart Media","Spoke on assistive technology at the 1st International Conference at AIU, December 2024."]]},
+ {y:"2026",h:"Today",cards:[
+  ["Recognition","Hosted the International Day of Persons with Disabilities ceremony and was honored at the event, 3 December 2026."],
+  ["MBA","Royal Business College, finished October 2026."]]}],
+ reel:{y:"Listen",h:"Voice demo reel",p:"Samples of voice-over and dubbing. Tap to play. Nothing loads until you tap.",play:"Play the reel",link:"Open the reel on YouTube"},
+ links:{h:"Find her work",items:[["YouTube","https://www.youtube.com/@sherinsaber249","youtube.com/@sherinsaber249"],["LinkedIn","https://eg.linkedin.com/in/sherin-saber-radio-host","linkedin.com/in/sherin-saber-radio-host"],["Website","https://sherinmaged.github.io","sherinmaged.github.io"]]},
+ foot:"Dr. Sherin Maged Saber"}
+};
+var REEL="Dutg_4F-FNo";
+var cur=(navigator.language||"ar").toLowerCase().indexOf("ar")===0?"ar":"en";
+try{var s=localStorage.getItem("lang");if(s)cur=s}catch(e){}var q=/[?&]lang=(ar|en)/.exec(location.search);if(q)cur=q[1];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ad(t,L){return L.digits?String(t).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]}):t}
+function render(){
+ var L=D[cur],h=document.documentElement;
+ h.lang=L.lang;h.dir=L.dir;document.title=L.title;
+ document.getElementById("lang").textContent=L.btn;
+ document.getElementById("lang").setAttribute("lang",cur==="ar"?"en":"ar");
+ document.getElementById("skip").textContent=L.skip;
+ document.getElementById("onair").textContent=L.onair;
+ document.getElementById("name").textContent=L.name;
+ document.getElementById("role").textContent=L.role;
+ document.getElementById("net").textContent=L.net;
+ document.getElementById("tune").textContent=L.tune;
+ document.getElementById("foot").textContent=L.foot;
+ var m="",ids=[];
+ L.stations.forEach(function(st,i){
+  ids.push("s"+i);
+  m+='<section class="st" id="s'+i+'" aria-labelledby="h'+i+'"><div class="year" aria-hidden="true">'+ad(st.y,L)+'</div><h2 id="h'+i+'">'+esc(ad(st.y,L))+' — '+esc(st.h)+'</h2>';
+  st.cards.forEach(function(c){m+='<div class="card"><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div>'});
+  m+='</section>';
+ });
+ var r=L.reel;ids.push("reel");
+ m+='<section class="st" id="reel" aria-labelledby="hr"><h2 id="hr">'+esc(r.h)+'</h2><div class="reel"><p>'+esc(r.p)+'</p><div id="player" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="play" type="button">'+esc(r.play)+'</button> <a class="btn alt" style="color:#fff;border-color:#fff" href="https://www.youtube.com/watch?v='+REEL+'">'+esc(r.link)+'</a></div></div></section>';
+ var k=L.links;ids.push("links");
+ m+='<section class="st" id="links" aria-labelledby="hl"><h2 id="hl">'+esc(k.h)+'</h2><ul class="links">';
+ k.items.forEach(function(it){m+='<li><a href="'+it[1]+'" rel="noopener"><small>'+esc(it[0])+'</small>'+esc(it[2])+'</a></li>'});
+ m+='</ul></section>';
+ document.getElementById("content").innerHTML=m;
+ document.getElementById("play").onclick=function(){
+  document.getElementById("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+REEL+'?autoplay=1&rel=0" title="'+esc(L.reel.h)+'" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+ };
+ // ruler
+ var ru=document.getElementById("ruler");[].slice.call(ru.querySelectorAll(".t,.m")).forEach(function(n){n.remove()});
+ var n=L.stations.length,frag="";
+ for(var i=0;i<=60;i++)frag+='<div class="t" style="inset-inline-start:'+(i/60*100)+'%"></div>';
+ L.stations.forEach(function(st,i){frag+='<div class="m" style="inset-inline-start:'+(6+i*(88/(n-1)))+'%"><span>'+ad(st.y,L)+'</span></div>'});
+ ru.insertAdjacentHTML("afterbegin",frag);
+ window._ids=ids;window._n=n;pos();
+}
+function pos(){
+ var ids=window._ids||[],n=window._n||1,nd=document.getElementById("needle"),y=window.scrollY+140,p=0;
+ var tops=[];for(var i=0;i<n;i++){var e=document.getElementById("s"+i);if(e)tops.push(e.offsetTop)}
+ if(!tops.length)return;
+ if(y<=tops[0])p=0;
+ else if(y>=tops[n-1]+300)p=n-1;
+ else for(var j=0;j<n-1;j++){if(y>=tops[j]&&y<tops[j+1]){p=j+(y-tops[j])/(tops[j+1]-tops[j]);break}if(j===n-2)p=n-1}
+ nd.style.insetInlineStart="calc("+(6+p*(88/(n-1)))+"% - 1px)";
+}
+// waveform
+(function(){var w=document.getElementById("wave"),h="";for(var i=0;i<56;i++){var v=20+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*80;h+='<b style="--h:'+v.toFixed(0)+'%;animation-delay:'+(i*.07).toFixed(2)+'s"></b>'}w.innerHTML=h})();
+document.getElementById("lang").onclick=function(){cur=cur==="ar"?"en":"ar";try{localStorage.setItem("lang",cur)}catch(e){}render();window.scrollTo(0,0)};
+window.addEventListener("scroll",pos,{passive:true});window.addEventListener("resize",pos);
+render();
+</script>
+<noscript><main style="padding:24px"><h1>د. شرين ماجد صابر / Dr. Sherin Maged Saber</h1><p>مذيعة وأعمل في إعداد وتقديم البرامج، شبكة البرنامج العام، الإذاعة المصرية منذ ٢٠٠٨.</p><p><a href="https://www.youtube.com/@sherinsaber249">YouTube</a></p></main></noscript>
+</body>
+</html>
